@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My dashboard | RC Capital</title>
+  <meta name="description" content="Log in to your RC Capital account to manage your budget, expenses, goals, investments and reports.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3f0b14">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/previews.js" defer></script>
+  <script src="js/calculators.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="app-body">
+
+<!-- ================= AUTH ================= -->
+<div class="auth" id="authView" hidden>
+  <aside class="auth-side grain">
+    <svg class="guilloche" id="authGuilloche" aria-hidden="true"></svg>
+    <a class="brand" href="index.html"><img src="assets/logo-coin-sm.webp" width="44" height="44" alt=""><span class="brand-name">RC Capital<small>Build. Protect. Grow.</small></span></a>
+    <div class="auth-pitch">
+      <img class="auth-coin" src="assets/logo-coin.webp" width="200" height="200" alt="">
+      <h1 class="display">Your money, planned and tracked in one place.</h1>
+      <ul class="auth-points">
+        <li><svg class="ic"><use href="#i-check"/></svg>Budgets, goals and investments with automatic charts</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Couple accounts for two authorised users</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Monthly reports you can download any time</li>
+      </ul>
+    </div>
+    <p class="auth-foot"><svg class="ic"><use href="#i-lock"/></svg>Your data is encrypted and never sold.</p>
+  </aside>
+  <main class="auth-main">
+    <div class="auth-card">
+      <a class="back-link" href="index.html"><svg class="ic"><use href="#i-chev-l"/></svg>Back to website</a>
+      <div class="auth-notice" id="authNotice" hidden></div>
+      <div class="seg" role="tablist" aria-label="Account">
+        <button role="tab" id="tabLogin" aria-selected="true" aria-controls="loginForm">Log in</button>
+        <button role="tab" id="tabSignup" aria-selected="false" aria-controls="signupForm">Create account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate role="tabpanel" aria-labelledby="tabLogin">
+        <h2 class="h3">Welcome back</h2>
+        <div class="field"><label for="liEmail">Email</label><input class="input" id="liEmail" name="email" type="email" required autocomplete="email"><span class="field-error"></span></div>
+        <div class="field"><label for="liPass">Password</label><input class="input" id="liPass" name="password" type="password" required autocomplete="current-password"><span class="field-error"></span></div>
+        <div class="form-err" id="loginErr" role="alert"></div>
+        <button class="btn btn-maroon btn-block" type="submit">Log in</button>
+        <div class="or"><span>or</span></div>
+        <button class="btn btn-ghost btn-block" type="button" id="demoBtn"><svg><use href="#i-play"/></svg>Explore the demo account</button>
+        <p class="small muted center">The demo is a couple's household with six months of sample data.</p>
+      </form>
+
+      <form id="signupForm" class="auth-form" novalidate role="tabpanel" aria-labelledby="tabSignup" hidden>
+        <h2 class="h3">Create your account</h2>
+        <fieldset class="acct-type">
+          <legend>Account type</legend>
+          <label><input type="radio" name="type" value="individual" checked><span><svg class="ic"><use href="#i-user"/></svg><b>Individual</b><small>Just me</small></span></label>
+          <label><input type="radio" name="type" value="couple"><span><svg class="ic"><use href="#i-users"/></svg><b>Couple</b><small>Two logins, one household</small></span></label>
+        </fieldset>
+        <div class="field"><label for="suName">Full name</label><input class="input" id="suName" name="name" required autocomplete="name"><span class="field-error"></span></div>
+        <div class="form-grid">
+          <div class="field"><label for="suEmail">Email</label><input class="input" id="suEmail" name="email" type="email" required autocomplete="email"><span class="field-error"></span></div>
+          <div class="field"><label for="suPhone">Mobile</label><input class="input" id="suPhone" name="phone" data-phone inputmode="tel" autocomplete="tel"><span class="field-error"></span></div>
+        </div>
+        <div class="field"><label for="suPass">Password</label><input class="input" id="suPass" name="password" type="password" required minlength="8" autocomplete="new-password"><span class="field-error"></span><div class="pw-meter" aria-hidden="true"><i></i></div></div>
+        <div class="field" id="partnerField" hidden><label for="suPartner">Partner's email <span class="muted">(we'll send an invitation)</span></label><input class="input" id="suPartner" name="partnerEmail" type="email"><span class="field-error"></span></div>
+        <label class="check"><input type="checkbox" name="terms" required><span>I agree to the <a class="link" href="legal.html#terms" target="_blank">terms</a> and <a class="link" href="legal.html#privacy" target="_blank">privacy policy</a>.</span></label>
+        <div class="form-err" id="signupErr" role="alert"></div>
+        <button class="btn btn-maroon btn-block" type="submit">Create account</button>
+        <p class="small muted center">Joining your partner? Sign up with the email address they invited.</p>
+      </form>
+    </div>
+  </main>
+</div>
+
+<!-- ================= APP ================= -->
+<div class="shell" id="appView" hidden>
+  <aside class="side" id="side">
+    <a class="brand" href="index.html"><img src="assets/logo-coin-sm.webp" width="38" height="38" alt=""><span class="brand-name">RC Capital</span></a>
+    <nav class="side-nav" id="sideNav" aria-label="Dashboard"></nav>
+    <div class="side-plan" id="sidePlan"></div>
+  </aside>
+  <div class="side-scrim" id="sideScrim"></div>
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <div class="top-title"><h1 id="viewTitle">Overview</h1><p id="viewSub" class="muted small"></p></div>
+      <div class="top-actions">
+        <label class="month-pick" id="monthPickWrap"><span class="sr-only">Month</span><input type="month" id="monthPick" class="input"></label>
+        <button class="btn btn-maroon btn-sm" id="quickAdd"><svg><use href="#i-plus"/></svg><span>Add entry</span></button>
+        <button class="icon-btn bell" id="bellBtn" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg><i id="bellCount" hidden></i></button>
+        <div class="user-menu">
+          <button class="avatar" id="userBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"></button>
+          <div class="menu" id="userMenu" hidden>
+            <div class="menu-head" id="menuHead"></div>
+            <a href="#/profile">Profile & security</a>
+            <a href="#/subscriptions">Subscriptions</a>
+            <a href="#/payments">Payments & invoices</a>
+            <a href="index.html">Back to website</a>
+            <button type="button" id="logoutBtn"><svg class="ic"><use href="#i-logout"/></svg>Log out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="demo-bar" id="demoBar" hidden>You are exploring the demo household. Changes are saved in this browser only. <button class="link" id="demoReset">Reset demo data</button> · <a class="link" href="app.html?signup=1" id="demoSignup">Create your own account</a></div>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- ================= MODALS ================= -->
+<div class="modal" id="formModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel narrow"><button class="modal-close" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <form class="modal-body mform" id="fmForm" novalidate><h2 class="h3" id="fmTitle"></h2><div id="fmFields" class="mform-fields"></div><div class="form-err" id="fmErr" role="alert"></div><div class="mform-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-maroon" type="submit" id="fmSubmit">Save</button></div></form>
+  </div>
+</div>
+
+<div class="modal" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel narrow"><button class="modal-close" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="modal-body" id="coBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel narrow"><div class="modal-body confirm"><h2 class="h3" id="cfTitle"></h2><p class="muted" id="cfText"></p><div class="mform-actions"><button class="btn btn-ghost" data-close id="cfCancel">Keep it</button><button class="btn btn-maroon" id="cfOk">Confirm</button></div></div></div>
+</div>
+</body>
+</html>

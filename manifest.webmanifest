@@ -1,0 +1,13 @@
+{
+  "name": "RC Capital",
+  "short_name": "RC Capital",
+  "description": "Budget, goals, investments and reports — RC Capital customer dashboard.",
+  "start_url": "app.html",
+  "display": "standalone",
+  "background_color": "#f2eee9",
+  "theme_color": "#3f0b14",
+  "icons": [
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/favicon.png", "sizes": "64x64", "type": "image/png" }
+  ]
+}

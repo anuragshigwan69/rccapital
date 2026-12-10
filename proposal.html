@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project proposal: RC Capital website & customer platform</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#3f0b14">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    .pp { background: var(--paper); }
+    .pp-sec { padding-block: clamp(3rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); }
+    .pp-sec:nth-child(even) { background: var(--stone); }
+    .pp-sec .wrap { display: grid; gap: 1.4rem; }
+    .pp h2 { font-family: var(--f-display); font-size: var(--t-3xl); font-weight: 500; }
+    .pp h3 { font-family: var(--f-display); font-size: 1.35rem; font-weight: 500; }
+    .pp p, .pp li { max-width: 75ch; color: var(--ink-2); }
+    .sitemap { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    .sm-col { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.2rem 1.3rem; }
+    .sm-col h3 { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+    .sm-col h3 .ic { color: var(--gold-deep); }
+    .sm-col ul { list-style: none; display: grid; gap: .3rem; font-size: var(--t-sm); }
+    .sm-col li { padding-left: 1rem; position: relative; }
+    .sm-col li::before { content: ""; position: absolute; left: 0; top: .65em; width: 6px; height: 1px; background: var(--gold); }
+    .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .stack div { padding: 1rem 1.2rem; border-left: 3px solid var(--gold); background: var(--paper); border-radius: 0 var(--r-md) var(--r-md) 0; }
+    .stack b { display: block; margin-bottom: .2rem; }
+    .stack span { font-size: var(--t-sm); color: var(--muted); }
+    .est { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); }
+    .est th, .est td { padding: .85rem 1rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: .95rem; }
+    .est th { background: var(--oxblood); color: #fff; font-weight: 600; }
+    .est .r { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .est .grp td { background: var(--maroon-soft); font-weight: 700; color: var(--maroon); }
+    .est .sub td { font-weight: 700; background: #faf5ea; }
+    .est .tot td { font-weight: 700; font-size: 1.1rem; background: var(--oxblood); color: var(--gold-hi); border: 0; }
+    .est small { display: block; color: var(--muted); font-size: var(--t-xs); margin-top: .2rem; }
+    .cards4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .cards4 div { background: linear-gradient(160deg, var(--maroon), var(--oxblood)); color: #fff; border-radius: var(--r-lg); padding: 1.2rem; display: grid; gap: .3rem; }
+    .cards4 small { color: rgba(255,255,255,.7); }
+    .cards4 b { font-size: 1.6rem; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+    @media (max-width: 900px) { .cards4 { grid-template-columns: 1fr 1fr; } }
+    .gantt { display: grid; gap: .45rem; }
+    .g-row { display: grid; grid-template-columns: 220px 1fr; gap: 1rem; align-items: center; font-size: var(--t-sm); }
+    .g-track { position: relative; height: 26px; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / 14 - 1px), var(--line) calc(100% / 14 - 1px) calc(100% / 14)); border-radius: 6px; }
+    .g-bar { position: absolute; top: 3px; bottom: 3px; left: calc((var(--s) - 1) * 100% / 14); width: calc(var(--d) * 100% / 14); border-radius: 5px; background: var(--maroon); color: #fff; font-size: 11px; display: flex; align-items: center; padding: 0 8px; white-space: nowrap; overflow: hidden; }
+    .g-bar.gold { background: var(--gold); color: var(--oxblood); }
+    .g-weeks { display: grid; grid-template-columns: 220px 1fr; gap: 1rem; font-size: var(--t-xs); color: var(--muted); }
+    .g-weeks div:last-child { display: grid; grid-template-columns: repeat(14, 1fr); }
+    @media (max-width: 760px) { .g-row, .g-weeks { grid-template-columns: 1fr; gap: .3rem; } .g-weeks div:first-child { display: none; } }
+    .draft-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .draft-list > div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.3rem; }
+    @media (max-width: 760px) { .draft-list { grid-template-columns: 1fr; } }
+    .print-btn { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 40; }
+    @media print { .site-header, .print-btn, .page-hero .guilloche { display: none; } .page-hero { padding-top: 2rem; } .pp-sec { break-inside: avoid; } }
+  </style>
+  <script src="js/data.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body class="pp">
+<header class="site-header" data-header>
+  <div class="wrap header-row">
+    <a class="brand" href="index.html"><img src="assets/logo-coin-sm.webp" width="44" height="44" alt=""><span class="brand-name">RC Capital<small>Project proposal</small></span></a>
+    <div class="header-actions"><a class="btn btn-gold btn-sm" href="index.html">Open the draft website</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero grain">
+    <svg class="guilloche" aria-hidden="true"></svg>
+    <div class="wrap">
+      <p class="crumbs">Proposal · 10 December 2026</p>
+      <h1>RC Capital website and customer platform</h1>
+      <p>Design structure, technology stack, development timeline and cost estimates for a public website and an integrated web application where customers use the financial tools they buy.</p>
+    </div>
+  </section>
+
+  <section class="pp-sec"><div class="wrap">
+    <h2>At a glance</h2>
+    <div class="cards4">
+      <div><small>One-time build</small><b>₹5,40,000</b><small>+ GST, three components</small></div>
+      <div><small>Timeline</small><b>14 weeks</b><small>from kick-off to launch</small></div>
+      <div><small>Hosting & maintenance</small><b>₹21,000</b><small>per month, from launch</small></div>
+      <div><small>Phase 2 (optional)</small><b>₹2,20,000</b><small>live data sync & advisor portal</small></div>
+    </div>
+    <p>Figures are indicative estimates at typical Indian agency rates for this scope, prepared to help you plan and compare quotes. Final pricing depends on the content you supply, any change in scope, and third-party fees listed below.</p>
+  </div></section>
+
+  <section class="pp-sec"><div class="wrap">
+    <h2>What this first draft already shows</h2>
+    <div class="draft-list">
+      <div><h3>Public website</h3><ul class="ticks" style="margin-top:.8rem">
+        <li>Landing page with hero, services, store, dashboard showcase, couples, calculators, plans, testimonials, about, blog, FAQ and booking</li>
+        <li>Store of 9 tools with previews, prices, Explore, Buy now and free demo</li>
+        <li>Services page: six sections, each with enquiry and booking</li>
+        <li>Six working calculators with charts</li>
+        <li>Policies and regulatory disclosures page</li></ul></div>
+      <div><h3>Web application</h3><ul class="ticks" style="margin-top:.8rem">
+        <li>Registration, login, individual and couple households with partner invite</li>
+        <li>All 9 tools working: overview, transactions, budget, goals, investments, retirement, couple, wedding, home</li>
+        <li>Checkout flow with automatic activation, invoices, renewals and cancellation</li>
+        <li>PDF reports, CSV exports, notifications</li>
+        <li>Admin console: customers, pricing, payments, subscriptions, enquiries, blog, sales reports</li></ul></div>
+    </div>
+    <p><strong>What the draft simulates:</strong> it stores data in the browser and simulates payments, so it can be reviewed without a server. The production build replaces this with the secure backend, real Razorpay payments and real emails described below. Screens, flows and calculations carry over.</p>
+  </div></section>
+
+  <section class="pp-sec"><div class="wrap">
+    <h2>Proposed design structure</h2>
+    <div class="sitemap">
+      <div class="sm-col"><h3><svg class="ic"><use href="#i-home"/></svg>Public website</h3><ul><li>Home / landing</li><li>Digital tools store, plus one page per tool</li><li>Services, plus one page per service</li><li>Calculators (6)</li><li>Couple's financial planning</li><li>Membership plans</li><li>About us</li><li>Resources & blog</li><li>FAQs</li><li>Contact & consultation booking</li><li>Privacy, terms, refunds, risk & regulatory disclosures</li></ul></div>
+      <div class="sm-col"><h3><svg class="ic"><use href="#i-chart"/></svg>Customer web app</h3><ul><li>Sign up / log in / reset password</li><li>Overview dashboard</li><li>Income & expenses</li><li>Monthly budget</li><li>Goals (monthly & long-term)</li><li>Investments</li><li>Retirement planner</li><li>Couple household</li><li>Wedding planner, dream home planner</li><li>Reports & downloads</li><li>Tools & plans, subscriptions, invoices</li><li>Notifications, profile & security</li></ul></div>
+      <div class="sm-col"><h3><svg class="ic"><use href="#i-settings"/></svg>Admin panel</h3><ul><li>Sales dashboard</li><li>Customers & households</li><li>Products & pricing</li><li>Payments & refunds</li><li>Subscriptions & renewals</li><li>Enquiries & bookings (lead pipeline)</li><li>Website content & blog</li><li>Sales & revenue reports</li><li>Staff roles & audit log</li></ul></div>
+    </div>
+    <p><strong>Visual identity.</strong> Built from your coin logo: deep oxblood and maroon, coin gold, and warm stone neutrals. Headlines use Bodoni Moda, an engraved serif that echoes "CAPITAL" on the coin; body text uses Albert Sans for clean, readable numbers. The signature texture is guilloché, the fine engraved line pattern found on banknotes and certificates, animated subtly in the hero.</p>
+  </div></section>
+
+  <section class="pp-sec"><div class="wrap">
+    <h2>Technology stack</h2>
+    <div class="stack">
+      <div><b>Website & web app: Next.js (React, TypeScript)</b><span>Server-rendered pages for fast loading and SEO; one codebase for the website and the customer dashboard.</span></div>
+      <div><b>Backend API: Node.js (NestJS)</b><span>A REST API shared by the website, the dashboard, the admin panel and future mobile apps.</span></div>
+      <div><b>Database: PostgreSQL</b><span>Relational storage for accounts, households, transactions and payments, with daily encrypted backups.</span></div>
+      <div><b>Authentication</b><span>Argon2-hashed passwords, secure http-only sessions, mobile OTP, two-factor sign-in for admins, role-based permissions.</span></div>
+      <div><b>Payments: Razorpay</b><span>UPI, cards, net banking and wallets; Subscriptions API for memberships; webhooks for automatic activation; GST invoices.</span></div>
+      <div><b>Email & WhatsApp</b><span>Transactional email via Amazon SES or ZeptoMail; WhatsApp Business API for confirmations and renewal reminders.</span></div>
+      <div><b>Hosting: AWS Mumbai (ap-south-1)</b><span>Keeps customer data in India; Cloudflare CDN and firewall in front for speed and protection.</span></div>
+      <div><b>Monitoring & analytics</b><span>Google Analytics 4 and Search Console; Sentry error tracking; uptime alerts.</span></div>
+      <div><b>Mobile, later: React Native</b><span>iOS and Android apps reuse the same API. The site works as an installable web app (PWA) from launch.</span></div>
+    </div>
+  </div></section>
+
+  <section class="pp-sec"><div class="wrap">
+    <h2>Cost estimates</h2>
+    <div class="table-scroll"><table class="est">
+      <thead><tr><th>Item</th><th class="r">Estimate (₹, excl. GST)</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="2">1. Website design and development</td></tr>
+        <tr><td>UX research, sitemap, wireframes and visual design for all public pages, mobile and desktop<small>Includes the design system: colours, type, components, icons</small></td><td class="r">45,000</td></tr>
+        <tr><td>Public website build: home, store, tool pages, services, calculators, about, blog, FAQ, contact, legal<small>Responsive, accessible, SEO set-up, schema markup, speed optimisation</small></td><td class="r">70,000</td></tr>
+        <tr><td>Content management for pages and blog, enquiry and booking forms with lead capture</td><td class="r">15,000</td></tr>
+        <tr class="sub"><td>Subtotal: website</td><td class="r">1,30,000</td></tr>
+
+        <tr class="grp"><td colspan="2">2. Customer dashboard, financial tools and admin panel</td></tr>
+        <tr><td>Accounts: registration, login, OTP, password reset, individual and couple households with partner invitation</td><td class="r">55,000</td></tr>
+        <tr><td>Nine financial tools with automatic calculations and charts<small>Overview, income & expenses, budget, goals, investments, retirement, couple, wedding, dream home</small></td><td class="r">1,65,000</td></tr>
+        <tr><td>Reports: monthly and annual PDF statements, CSV exports, portfolio statement</td><td class="r">30,000</td></tr>
+        <tr><td>Admin panel: customers, products & pricing, payments, subscriptions, enquiries, content, sales reports, staff roles</td><td class="r">75,000</td></tr>
+        <tr class="sub"><td>Subtotal: dashboard and tools</td><td class="r">3,25,000</td></tr>
+
+        <tr class="grp"><td colspan="2">3. Payment gateway and automation</td></tr>
+        <tr><td>Razorpay integration: one-time purchases, monthly and annual subscriptions, webhooks, failure handling</td><td class="r">40,000</td></tr>
+        <tr><td>Automation: instant product activation, GST invoices, renewal reminders, renew and cancel, refunds sync</td><td class="r">25,000</td></tr>
+        <tr><td>Customer emails and WhatsApp notifications: welcome, payment confirmation, activation, renewal, budget alerts</td><td class="r">20,000</td></tr>
+        <tr class="sub"><td>Subtotal: payments and automation</td><td class="r">85,000</td></tr>
+        <tr class="tot"><td>Total one-time development</td><td class="r">₹5,40,000</td></tr>
+      </tbody></table></div>
+
+    <div class="table-scroll"><table class="est">
+      <thead><tr><th>4. Maintenance and hosting (from launch)</th><th class="r">Monthly (₹)</th></tr></thead>
+      <tbody>
+        <tr><td>Cloud hosting: application servers, PostgreSQL database, backups, CDN and firewall<small>Grows with customers; estimate for the first ~2,000 accounts</small></td><td class="r">6,000</td></tr>
+        <tr><td>Maintenance retainer: security updates, bug fixes, monitoring, backups checks, up to 10 hours of small changes a month</td><td class="r">15,000</td></tr>
+        <tr class="sub"><td>Total monthly<small>Or ₹2,30,000 a year paid annually (about 9% off)</small></td><td class="r">21,000</td></tr>
+      </tbody></table></div>
+
+    <h3>Third-party costs paid directly by RC Capital</h3>
+    <ul class="ticks">
+      <li>Razorpay: about 2% per transaction (no set-up fee on the standard plan)</li>
+      <li>Domain: about ₹1,000 a year. SSL certificate: free</li>
+      <li>Email sending: under ₹500 a month at launch volumes</li>
+      <li>WhatsApp Business API: about ₹0.15–0.90 per message, depending on message type</li>
+      <li>SMS OTP: about ₹0.20 per message</li>
+    </ul>
+
+    <h3>Phase 2, optional (months 4–6): about ₹2,20,000</h3>
+    <ul class="ticks"><li>Live mutual fund NAV and stock price sync for investment tracking</li><li>Bank statement and CAS (consolidated account statement) import</li><li>Advisor portal: shared client view (with consent), meeting notes, plan documents</li><li>Hindi and Marathi versions of the website</li></ul>
+    <p>Native iOS and Android apps (phase 3) are typically ₹3,50,000–4,50,000, reusing the same backend.</p>
+  </div></section>
+
+  <section class="pp-sec"><div class="wrap">
+    <h2>Development timeline</h2>
+    <div class="gantt" role="img" aria-label="Fourteen-week timeline">
+      <div class="g-weeks"><div></div><div><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span><span>W11</span><span>W12</span><span>W13</span><span>W14</span></div></div>
+      <div class="g-row"><span>1. Discovery, content & sitemap</span><div class="g-track"><i class="g-bar" style="--s:1;--d:2">Workshops</i></div></div>
+      <div class="g-row"><span>2. UX & visual design</span><div class="g-track"><i class="g-bar" style="--s:2;--d:3">Design sign-off end of W4</i></div></div>
+      <div class="g-row"><span>3. Public website build</span><div class="g-track"><i class="g-bar" style="--s:4;--d:5">Website + CMS + SEO</i></div></div>
+      <div class="g-row"><span>4. Backend, accounts & tools</span><div class="g-track"><i class="g-bar" style="--s:5;--d:7">API, auth, 9 tools, reports</i></div></div>
+      <div class="g-row"><span>5. Payments & automation</span><div class="g-track"><i class="g-bar" style="--s:9;--d:3">Razorpay, emails</i></div></div>
+      <div class="g-row"><span>6. Admin panel</span><div class="g-track"><i class="g-bar" style="--s:10;--d:3">Admin</i></div></div>
+      <div class="g-row"><span>7. Testing, security & your review</span><div class="g-track"><i class="g-bar gold" style="--s:12;--d:2">QA + UAT</i></div></div>
+      <div class="g-row"><span>8. Launch & 30-day support</span><div class="g-track"><i class="g-bar gold" style="--s:14;--d:1">Go live</i></div></div>
+    </div>
+    <h3>Payment milestones</h3>
+    <ul class="ticks"><li>30% at kick-off</li><li>30% when the designs are approved and the public website is ready for review</li><li>30% when the dashboard, tools and payments are ready for testing</li><li>10% at launch</li></ul>
+  </div></section>
+
+  <section class="pp-sec"><div class="wrap">
+    <h2>What we need from RC Capital</h2>
+    <ul class="ticks">
+      <li>Registration numbers (AMFI ARN, insurance licence, broker partner details), GSTIN and office address</li>
+      <li>Final prices for tools and memberships, and the refund policy you want to offer</li>
+      <li>Business WhatsApp number, phone and email for the website</li>
+      <li>Real client testimonials with written consent (the draft uses sample text)</li>
+      <li>Team photos and an About Us story, if you'd like them on the site</li>
+      <li>A Razorpay business account (we help with the application)</li>
+      <li>Legal and compliance review of the policy and disclosure pages</li>
+    </ul>
+  </div></section>
+</main>
+<button class="btn btn-maroon print-btn" onclick="print()"><svg><use href="#i-download"/></svg>Save as PDF</button>
+</body>
+</html>
