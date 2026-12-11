@@ -1,7 +1,8 @@
 /* ==========================================================================
    RC Capital — design tokens & shared components
    Identity: banknote engraving. Oxblood + coin gold + stone neutrals.
-   Type: Manrope throughout. Headings 700 with tight tracking; UI labels 600; body 400.
+   Type: Cormorant Garamond (semibold) for headings, titles and headline figures;
+   Manrope for body text, labels, buttons and inputs.
    ========================================================================== */
 
 :root {
@@ -30,16 +31,16 @@
 
   /* type */
   --f-text: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --f-display: var(--f-text);
+  --f-display: "Cormorant Garamond", "Cormorant", Garamond, Georgia, serif;
 
   --t-xs: 0.78rem;
   --t-sm: 0.875rem;
   --t-md: 1rem;
   --t-lg: 1.15rem;
   --t-xl: 1.4rem;
-  --t-2xl: clamp(1.45rem, 1.15rem + 1vw, 1.9rem);
-  --t-3xl: clamp(1.85rem, 1.35rem + 1.9vw, 2.7rem);
-  --t-hero: clamp(2.6rem, 1.5rem + 4.6vw, 5.2rem);
+  --t-2xl: clamp(1.7rem, 1.3rem + 1.3vw, 2.3rem);
+  --t-3xl: clamp(2.25rem, 1.55rem + 2.5vw, 3.4rem);
+  --t-hero: clamp(3.3rem, 1.9rem + 5.6vw, 6.6rem);
 
   /* shape */
   --r-sm: 6px;
@@ -72,7 +73,7 @@ body {
 img, svg, canvas { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 a { color: inherit; }
-h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--f-display); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
 p { margin: 0; }
 ul { margin: 0; padding: 0; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
@@ -82,9 +83,9 @@ ul { margin: 0; padding: 0; }
 
 .wrap { width: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
 
-.display { font-family: var(--f-display); font-weight: 700; letter-spacing: -0.02em; }
-.h2 { font-family: var(--f-display); font-size: var(--t-3xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; }
-.h3 { font-family: var(--f-display); font-size: var(--t-2xl); font-weight: 700; letter-spacing: -0.02em; }
+.display { font-family: var(--f-display); font-weight: 600; letter-spacing: -0.01em; }
+.h2 { font-family: var(--f-display); font-size: var(--t-3xl); font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; }
+.h3 { font-family: var(--f-display); font-size: var(--t-2xl); font-weight: 600; letter-spacing: -0.01em; }
 .lede { font-size: var(--t-lg); line-height: 1.65; color: var(--ink-2); max-width: 60ch; }
 .muted { color: var(--muted); }
 .small { font-size: var(--t-sm); }
@@ -174,7 +175,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 /* ---------- brand lockup ---------- */
 .brand { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; white-space: nowrap; flex: none; }
 .brand img { width: 44px; height: 44px; border-radius: 50%; filter: drop-shadow(0 2px 6px rgba(63, 11, 20, 0.35)); }
-.brand-name { font-family: var(--f-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1; }
+.brand-name { font-family: var(--f-display); font-size: 1.44rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1; }
 .brand-name small { display: block; font-family: var(--f-text); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); margin-top: 4px; }
 
 /* ---------- modal ---------- */

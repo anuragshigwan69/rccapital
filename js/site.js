@@ -3,55 +3,97 @@
   const C = RC.CONFIG;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- sun emblem behind the coin logo ----------
-     Symmetrical rays, fine concentric rings and a soft glow, drawn in the brand golds (or maroon on light
-     backgrounds). Motion is a one-time sunrise, then a slow breathing glow and ray shimmer: no spinning.
-     opts.inner: radius (of 200) where the logo ends, so rays start just outside it. */
+  /* ---------- gold ray burst behind the coin logo ----------
+     Curved gold strands shoot out from behind the coin on load, an engraved guilloché ring draws itself in,
+     then light pulses flow outward along the rays, soft light shafts breathe and gold dust drifts out.
+     Nothing spins. Reduced-motion users get the finished, still image (see css/site.css).
+     viewBox is 600 × 600, centre 300. opts.inner = coin radius in those units. opts.tone "light" for pale backgrounds. */
   let sunId = 0;
   RC.sunburst = function (svg, opts = {}) {
     if (!svg) return;
-    const id = "sun" + ++sunId, c = 200, inner = opts.inner || 140, light = opts.tone === "light";
-    const ray = light ? "#9a7428" : "#ebcb7e", ring = light ? "#7b1a2c" : "#ebcb7e", glow = light ? "#c8a04b" : "#ebcb7e";
-    const pt = (r, deg) => { const t = ((deg - 90) * Math.PI) / 180; return (c + r * Math.cos(t)).toFixed(2) + "," + (c + r * Math.sin(t)).toFixed(2); };
-    const outer = 198, span = outer - inner;
-    let long = "", short = "", beams = "";
-    for (let i = 0; i < 36; i++) {
-      const a = i * 10;
-      long += `<line x1="${pt(inner + 7, a).split(",")[0]}" y1="${pt(inner + 7, a).split(",")[1]}" x2="${pt(outer - 2, a).split(",")[0]}" y2="${pt(outer - 2, a).split(",")[1]}"/>`;
-      const b = a + 5;
-      short += `<line x1="${pt(inner + 9, b).split(",")[0]}" y1="${pt(inner + 9, b).split(",")[1]}" x2="${pt(inner + span * 0.62, b).split(",")[0]}" y2="${pt(inner + span * 0.62, b).split(",")[1]}"/>`;
-    }
+    const id = "sb" + ++sunId, c = 300, inner = opts.inner || 110, outer = 296, light = opts.tone === "light";
+    const gold = light ? "#9a7428" : "#ebcb7e", gold2 = light ? "#c8a04b" : "#f6dfa0", ring = light ? "#7b1a2c" : "#ebcb7e";
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const P = (r, deg) => { const t = ((deg - 90) * Math.PI) / 180; return [c + r * Math.cos(t), c + r * Math.sin(t)]; };
+    const f = (n) => n.toFixed(1);
+
+    // light shafts (soft, blurred wedges)
+    let shafts = "";
     for (let i = 0; i < 12; i++) {
-      const a = i * 30, w = 2.2;
-      beams += `<polygon points="${pt(inner + 4, a - w)} ${pt(outer, a)} ${pt(inner + 4, a + w)}"/>`;
+      const a = i * 30 + 15, w = 5 + (i % 3) * 2;
+      const [x1, y1] = P(inner, a - w * 0.35), [x2, y2] = P(outer, a - w), [x3, y3] = P(outer, a + w), [x4, y4] = P(inner, a + w * 0.35);
+      shafts += `<path class="sb-shaft" style="--d:${(i % 4) * 1.6}s" d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}L${f(x3)} ${f(y3)}L${f(x4)} ${f(y4)}Z"/>`;
     }
-    svg.setAttribute("viewBox", "0 0 400 400");
+
+    // flowing strands
+    let rays = "", pulses = "";
+    const N = 64;
+    for (let i = 0; i < N; i++) {
+      const tier = i % 4 === 0 ? 0 : i % 2 === 0 ? 1 : 2;            // long, medium, short
+      const a = i * (360 / N) + (rnd() - 0.5) * 1.6;
+      const len = tier === 0 ? outer - 6 - rnd() * 10 : tier === 1 ? inner + (outer - inner) * (0.62 + rnd() * 0.16) : inner + (outer - inner) * (0.36 + rnd() * 0.14);
+      const bend = (i % 2 ? 1 : -1) * (5 + rnd() * 4);
+      const [sx, sy] = P(inner + 4, a), [qx, qy] = P(inner + (len - inner) * 0.55, a + bend), [ex, ey] = P(len, a + bend * 0.35);
+      const d = `M${f(sx)} ${f(sy)}Q${f(qx)} ${f(qy)} ${f(ex)} ${f(ey)}`;
+      const w = [1.5, 1, 0.65][tier], delay = 0.35 + (tier * 0.12) + ((i * 7) % 16) * 0.035;
+      rays += `<path class="sb-ray" pathLength="1" d="${d}" stroke-width="${w}" style="--d:${delay.toFixed(2)}s"/>`;
+      if (tier < 2) pulses += `<path class="sb-pulse" pathLength="1" d="${d}" stroke-width="${w + 0.9}" style="--d:${(2.4 + rnd() * 6).toFixed(2)}s;--t:${(4 + rnd() * 3).toFixed(2)}s"/>`;
+    }
+
+    // engraved guilloché ring just outside the coin (drawn in once)
+    let rose = "";
+    [[inner + 22, 5, 44, 3], [inner + 34, 4, 60, 2]].forEach(([R, A, k, n], bi) => {
+      for (let j = 0; j < n; j++) {
+        const ph = (j * 2 * Math.PI) / (k * n);
+        let d = "";
+        for (let st = 0; st <= 720; st++) {
+          const t = (st / 720) * Math.PI * 2, r = R + A * Math.sin(k * t + ph * k);
+          d += (st ? "L" : "M") + f(c + r * Math.cos(t)) + " " + f(c + r * Math.sin(t));
+        }
+        rose += `<path class="sb-rose" pathLength="1" d="${d}Z" style="--d:${(0.9 + bi * 0.3 + j * 0.15).toFixed(2)}s"/>`;
+      }
+    });
+
+    // gold dust drifting outward
+    let dust = "";
+    for (let i = 0; i < 28; i++) {
+      const a = rnd() * 360, r0 = inner + 10 + rnd() * 30, dist = 90 + rnd() * (outer - inner - 110);
+      dust += `<g transform="rotate(${f(a)} ${c} ${c})"><circle class="sb-dust" cx="${c}" cy="${f(c - r0)}" r="${(0.7 + rnd() * 1.3).toFixed(2)}" style="--d:${(2 + rnd() * 9).toFixed(2)}s;--t:${(6 + rnd() * 6).toFixed(2)}s;--dist:-${f(dist)}px"/></g>`;
+    }
+
+    svg.setAttribute("viewBox", "0 0 600 600");
     svg.classList.add("sunburst");
+    if (light) svg.classList.add("sb-light");
     svg.innerHTML = `
       <defs>
-        <radialGradient id="${id}-glow" cx="200" cy="200" r="200" gradientUnits="userSpaceOnUse">
-          <stop offset="${(inner / 200) * 0.8}" stop-color="${glow}" stop-opacity="${light ? 0.26 : 0.42}"/>
-          <stop offset="${inner / 200 + 0.08}" stop-color="${glow}" stop-opacity="${light ? 0.12 : 0.2}"/>
-          <stop offset="1" stop-color="${glow}" stop-opacity="0"/>
+        <radialGradient id="${id}-glow" cx="${c}" cy="${c}" r="${outer}" gradientUnits="userSpaceOnUse">
+          <stop offset="${(inner / outer) * 0.85}" stop-color="${gold}" stop-opacity="${light ? 0.3 : 0.45}"/>
+          <stop offset="${inner / outer + 0.12}" stop-color="${gold}" stop-opacity="${light ? 0.1 : 0.16}"/>
+          <stop offset="1" stop-color="${gold}" stop-opacity="0"/>
         </radialGradient>
-        <radialGradient id="${id}-ray" cx="200" cy="200" r="200" gradientUnits="userSpaceOnUse">
-          <stop offset="${inner / 200}" stop-color="${ray}" stop-opacity="${light ? 0.85 : 1}"/>
-          <stop offset="0.86" stop-color="${ray}" stop-opacity="0.35"/>
-          <stop offset="1" stop-color="${ray}" stop-opacity="0"/>
+        <radialGradient id="${id}-ray" cx="${c}" cy="${c}" r="${outer}" gradientUnits="userSpaceOnUse">
+          <stop offset="${inner / outer}" stop-color="${gold2}" stop-opacity="1"/>
+          <stop offset="${(inner / outer + 1) / 2}" stop-color="${gold}" stop-opacity="${light ? 0.6 : 0.55}"/>
+          <stop offset="1" stop-color="${gold}" stop-opacity="0"/>
         </radialGradient>
+        <radialGradient id="${id}-shaft" cx="${c}" cy="${c}" r="${outer}" gradientUnits="userSpaceOnUse">
+          <stop offset="${inner / outer}" stop-color="${gold2}" stop-opacity="${light ? 0.35 : 0.5}"/>
+          <stop offset="1" stop-color="${gold}" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="${id}-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+        <filter id="${id}-bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <g class="sun-rise">
-        <circle class="sun-glow" cx="200" cy="200" r="200" fill="url(#${id}-glow)"/>
-        <g class="sun-beams" fill="url(#${id}-ray)" opacity="${light ? 0.32 : 0.42}">${beams}</g>
-        <g class="sun-rays sun-rays-a" stroke="url(#${id}-ray)" stroke-width="1.35" stroke-linecap="round">${long}</g>
-        <g class="sun-rays sun-rays-b" stroke="url(#${id}-ray)" stroke-width="0.85" stroke-linecap="round">${short}</g>
-        <g fill="none" stroke="${ring}">
-          <circle cx="200" cy="200" r="${inner + 3}" stroke-width="1" opacity="${light ? 0.35 : 0.5}"/>
-          <circle cx="200" cy="200" r="${inner - 3}" stroke-width="0.5" opacity="${light ? 0.2 : 0.3}"/>
-          <circle cx="200" cy="200" r="${inner + span * 0.72}" stroke-width="0.6" stroke-dasharray="0.6 4.4" stroke-linecap="round" opacity="${light ? 0.45 : 0.55}"/>
-          <circle cx="200" cy="200" r="${outer}" stroke-width="0.5" opacity="${light ? 0.14 : 0.18}"/>
-        </g>
-      </g>`;
+      <circle class="sb-glow" cx="${c}" cy="${c}" r="${outer}" fill="url(#${id}-glow)"/>
+      <g class="sb-shafts" fill="url(#${id}-shaft)" filter="url(#${id}-soft)">${shafts}</g>
+      <g class="sb-rays" fill="none" stroke="url(#${id}-ray)" stroke-linecap="round">${rays}</g>
+      <g class="sb-pulses" fill="none" stroke="${gold2}" stroke-linecap="round" filter="url(#${id}-bloom)">${pulses}</g>
+      <g class="sb-roses" fill="none" stroke="${ring}" stroke-width="0.5" opacity="${light ? 0.45 : 0.55}">${rose}</g>
+      <g fill="none" stroke="${ring}">
+        <circle cx="${c}" cy="${c}" r="${inner + 3}" stroke-width="1.2" opacity="${light ? 0.4 : 0.6}"/>
+        <circle cx="${c}" cy="${c}" r="${inner + 52}" stroke-width="0.8" stroke-dasharray="0.5 5" stroke-linecap="round" opacity="${light ? 0.5 : 0.6}"/>
+      </g>
+      <g class="sb-dusts" fill="${gold2}">${dust}</g>`;
   };
 
   /* ---------- guilloché engraving generator ---------- */

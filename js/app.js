@@ -494,8 +494,8 @@
     const w = window.open("", "_blank");
     if (!w) { RC.ui.toast("Allow pop-ups for this site to open the report.", true); return; }
     w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
-      <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-      <style>body{font-family:"Manrope",Arial,sans-serif;color:#26171b;margin:0;padding:36px 44px;font-size:13px}h1,h2{font-family:"Manrope",Arial,sans-serif;font-weight:700;letter-spacing:-.02em;font-weight:500;margin:0}h1{font-size:26px}h2{font-size:18px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid #c8a04b}
+      <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+      <style>body{font-family:"Manrope",Arial,sans-serif;color:#26171b;margin:0;padding:36px 44px;font-size:13px}h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;letter-spacing:-.01em;font-weight:500;margin:0}h1{font-size:26px}h2{font-size:18px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid #c8a04b}
       header{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid #e3dad2}header img{width:52px;height:52px}.brand{display:flex;gap:12px;align-items:center}.muted{color:#76666a}
       table{width:100%;border-collapse:collapse;margin-top:6px}th,td{padding:7px 8px;border-bottom:1px solid #eee5dd;text-align:left}th{color:#76666a;font-weight:600}.r{text-align:right}
       .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.kp div{background:#f2eee9;border-radius:8px;padding:10px 12px}.kp small{display:block;color:#76666a}.kp b{font-size:17px}

@@ -6,7 +6,7 @@
 
   /* ---------- hero ---------- */
   function hero() {
-    RC.sunburst($("#coinRings"), { inner: 108 });
+    RC.sunburst($("#coinRings"), { inner: 106 });
     const amt = $("#hwAmt"), yrs = $("#hwYrs");
     const upd = () => {
       RC.ui.rangeFill(amt); RC.ui.rangeFill(yrs);
@@ -180,7 +180,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     hero(); services(); store(); mock(); plans(); testimonials(); blogs(); faq(); booking();
     RC.mountCalculators($("#calcTabs"), $("#calcPanel"));
-    RC.sunburst($("#aboutGuilloche"), { inner: 112, tone: "light" });
+    RC.sunburst($("#aboutGuilloche"), { inner: 100, tone: "light" });
     if (location.hash.startsWith("#calculators")) setTimeout(() => $("#calculators").scrollIntoView(), 100);
   });
 })();
