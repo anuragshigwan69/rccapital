@@ -63,4 +63,14 @@ This compares every calculator with independent reference values (`tests/referen
 produced by `python tests/reference_calcs.py` using 50-digit decimal arithmetic and month-by-month
 simulation), checks edge cases and invalid inputs, and writes `tests/TEST-REPORT.md`. A calculator is
 marked verified only when all its tests pass. Run it after any change to the engine.
+
+The runner also writes `js/calc-verification.js` (pass counts plus a SHA-256 fingerprint of the engine).
+Each calculator shows an "Accuracy verified" badge only when its tests passed **and** the engine the
+page loads has that exact fingerprint, so editing the maths without re-running the tests hides the badge.
+
+Direct links open a specific calculator: `index.html#calculators/sip` (also `lumpsum`, `emi`, `retire`,
+`inflation`, `goal`, `home`).
+
+CSS and JS links carry a `?v=` version tag. Change it in the HTML files when you deploy changes, so
+browsers fetch the new files instead of a saved copy.
 `tests/` is excluded from the Vercel deployment (`.vercelignore`).

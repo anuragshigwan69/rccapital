@@ -79,6 +79,15 @@ def retirement(age, retire, life, expense, infl, pre, post, savings):
     }
 
 
+# ---------- Home loan: loan = price × (1 − down%), then the EMI reference ----------
+def home_loan(price, down, rate, years):
+    loan = D(str(price)) * (1 - D(str(down)) / 100)
+    e = emi(loan, rate, years * 12)
+    down_payment = D(str(price)) - loan
+    return {"loan": f(loan), "downPayment": f(down_payment), "emi": e["emi"], "totalInterest": e["totalInterest"],
+            "totalCost": f(down_payment + loan + D(repr(e["totalInterest"]))), "suggestedTakeHome": f(D(repr(e["emi"])) / D("0.4"))}
+
+
 # ---------- Inflation ----------
 def inflation(amount, rate, years):
     a, i = D(str(amount)), D(str(rate)) / 100
@@ -147,6 +156,13 @@ CASES = {
         ("Maximum values", dict(amount=1000000000, rate=20, years=50)),
         ("Fractional rate", dict(amount=75000, rate=4.75, years=7)),
     ],
+    "homeLoan": [
+        ("Typical: ₹80 lakh home, 20% down, 8.5%, 20 years", dict(price=8000000, downPct=20, annualRate=8.5, years=20)),
+        ("No down payment, zero interest", dict(price=1000000, downPct=0, annualRate=0, years=10)),
+        ("Fractional rate and down payment", dict(price=4575000, downPct=17.5, annualRate=8.65, years=25)),
+        ("Maximum loan", dict(price=500000000, downPct=0, annualRate=40, years=30)),
+        ("Short loan, high down payment", dict(price=1200000, downPct=90, annualRate=9, years=1)),
+    ],
     "goal": [
         ("Typical: house down payment", dict(cost=2000000, years=10, inflation=6, savings=200000, annualRate=12)),
         ("Savings exceed goal (surplus)", dict(cost=500000, years=5, inflation=6, savings=1000000, annualRate=10)),
@@ -165,6 +181,7 @@ FUNCS = {
     "retirement": lambda c: retirement(c["currentAge"], c["retireAge"], c["lifeExpectancy"], c["monthlyExpense"],
                                        c["inflation"], c["preReturn"], c["postReturn"], c["existingSavings"]),
     "inflation": lambda c: inflation(c["amount"], c["rate"], c["years"]),
+    "homeLoan": lambda c: home_loan(c["price"], c["downPct"], c["annualRate"], c["years"]),
     "goal": lambda c: goal(c["cost"], c["years"], c["inflation"], c["savings"], c["annualRate"]),
 }
 

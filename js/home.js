@@ -183,6 +183,6 @@
     hero(); services(); store(); mock(); plans(); testimonials(); blogs(); faq(); booking();
     RC.mountCalculators($("#calcTabs"), $("#calcPanel"));
     RC.guilloche($("#aboutGuilloche"), { bands: [{ R: 470, A: 20, k: 30, n: 5, w: 0.6 }, { R: 380, A: 26, k: 22, n: 4, w: 0.6 }, { R: 300, A: 14, k: 40, n: 3, w: 0.5 }] });
-    if (location.hash === "#calculators") setTimeout(() => $("#calculators").scrollIntoView(), 100);
+    if (location.hash.startsWith("#calculators")) setTimeout(() => $("#calculators").scrollIntoView(), 100);
   });
 })();

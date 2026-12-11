@@ -548,6 +548,93 @@
         }
       }
     ],
+    "homeLoan": [
+      {
+        "name": "Typical: ₹80 lakh home, 20% down, 8.5%, 20 years",
+        "input": {
+          "price": 8000000,
+          "downPct": 20,
+          "annualRate": 8.5,
+          "years": 20
+        },
+        "expected": {
+          "loan": 6400000.0,
+          "downPayment": 1600000.0,
+          "emi": 55540.686935394166,
+          "totalInterest": 6929764.8644946,
+          "totalCost": 14929764.8644946,
+          "suggestedTakeHome": 138851.7173384854
+        }
+      },
+      {
+        "name": "No down payment, zero interest",
+        "input": {
+          "price": 1000000,
+          "downPct": 0,
+          "annualRate": 0,
+          "years": 10
+        },
+        "expected": {
+          "loan": 1000000.0,
+          "downPayment": 0.0,
+          "emi": 8333.333333333334,
+          "totalInterest": 0.0,
+          "totalCost": 1000000.0,
+          "suggestedTakeHome": 20833.333333333336
+        }
+      },
+      {
+        "name": "Fractional rate and down payment",
+        "input": {
+          "price": 4575000,
+          "downPct": 17.5,
+          "annualRate": 8.65,
+          "years": 25
+        },
+        "expected": {
+          "loan": 3774375.0,
+          "downPayment": 800625.0,
+          "emi": 30774.762197045744,
+          "totalInterest": 5458053.659113723,
+          "totalCost": 10033053.659113724,
+          "suggestedTakeHome": 76936.90549261436
+        }
+      },
+      {
+        "name": "Maximum loan",
+        "input": {
+          "price": 500000000,
+          "downPct": 0,
+          "annualRate": 40,
+          "years": 30
+        },
+        "expected": {
+          "loan": 500000000.0,
+          "downPayment": 0.0,
+          "emi": 16666791.202380212,
+          "totalInterest": 5500044832.856876,
+          "totalCost": 6000044832.856876,
+          "suggestedTakeHome": 41666978.00595053
+        }
+      },
+      {
+        "name": "Short loan, high down payment",
+        "input": {
+          "price": 1200000,
+          "downPct": 90,
+          "annualRate": 9,
+          "years": 1
+        },
+        "expected": {
+          "loan": 120000.0,
+          "downPayment": 1080000.0,
+          "emi": 10494.177212390572,
+          "totalInterest": 5930.126548686873,
+          "totalCost": 1205930.1265486868,
+          "suggestedTakeHome": 26235.44303097643
+        }
+      }
+    ],
     "goal": [
       {
         "name": "Typical: house down payment",

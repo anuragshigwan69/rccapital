@@ -51,6 +51,12 @@
       rate: { label: "Annual inflation rate", min: 0, max: 20, pct: true },
       years: { label: "Number of years", min: 1, max: 50, integer: true, unit: "years" },
     },
+    homeLoan: {
+      price: { label: "Property price", min: 100000, max: 500000000, money: true },
+      downPct: { label: "Down payment", min: 0, max: 90, pct: true },
+      annualRate: { label: "Annual interest rate", min: 0, max: 40, pct: true },
+      years: { label: "Loan duration", min: 1, max: 30, integer: true, unit: "years" },
+    },
     goal: {
       cost: { label: "Cost of the goal today", min: 1000, max: 1000000000, money: true },
       years: { label: "Years remaining", min: 1, max: 40, integer: true, unit: "years" },
@@ -142,6 +148,15 @@
       return result(e);
     },
     inflation: (v) => result(validateFields(LIMITS.inflation, v)),
+    homeLoan: (v) => {
+      const e = validateFields(LIMITS.homeLoan, v);
+      if (!e.price && !e.downPct) {
+        const loan = v.price * (1 - v.downPct / 100), P = LIMITS.emi.principal;
+        if (loan < P.min) e.downPct = `The loan works out to ${formatINR(loan)}. Lower the down payment so the loan is at least ${formatINR(P.min)}.`;
+        else if (loan > P.max) e.price = `The loan works out to ${formatINR(loan)}, above the ${formatINR(P.max)} this calculator supports.`;
+      }
+      return result(e);
+    },
     goal: (v) => {
       const e = validateFields(LIMITS.goal, v);
       if (v.name !== undefined && String(v.name).trim().length > GOAL_NAME_MAX) e.name = `Keep the goal name under ${GOAL_NAME_MAX} characters.`;
@@ -303,6 +318,16 @@
     return { amount, rate, years, futureCost, extraCost: futureCost - amount, purchasingPower, powerLossPct: (1 - purchasingPower / amount) * 100, yearly };
   }
 
+  /* ---------- Home loan (EMI on price minus down payment) ---------- */
+  const AFFORDABILITY = 0.4; // lenders commonly keep the EMI within about 40% of take-home pay
+  function homeLoan(input) { assertValid("homeLoan", input); return homeLoanCore(input); }
+  function homeLoanCore(v) {
+    const loan = v.price * (1 - v.downPct / 100), downPayment = v.price - loan;
+    const e = emiCore({ principal: loan, annualRate: v.annualRate, months: v.years * 12 });
+    return { ...v, loan, downPayment, emi: e.emi, totalInterest: e.totalInterest, totalPayment: e.totalPayment,
+      totalCost: downPayment + e.totalPayment, suggestedTakeHome: e.emi / AFFORDABILITY, affordability: AFFORDABILITY, yearly: e.yearly, schedule: e.schedule };
+  }
+
   /* ---------- 6. Goal ---------- */
   function goal(input) { const v = { savings: 0, name: "", ...input }; assertValid("goal", v); return goalCore(v); }
   function goalCore(v) {
@@ -327,9 +352,9 @@
     LIMITS, GOAL_NAME_MAX, validate, checkField,
     parseNumber, roundTo, reconcile, formatIndian, formatINR, inWords,
     annuityFV, instalmentFor,
-    sip, lumpsum, emi, retirement, inflation, goal,
+    sip, lumpsum, emi, retirement, inflation, goal, homeLoan,
     // Same maths without the customer-facing range checks, for tools that apply their own limits
     // (the customer app's planners). Callers must pass sensible values (e.g. months >= 1).
-    unchecked: { sip: sipCore, lumpsum: lumpsumCore, emi: emiCore, retirement: retirementCore, inflation: inflationCore, goal: goalCore },
+    unchecked: { sip: sipCore, lumpsum: lumpsumCore, emi: emiCore, retirement: retirementCore, inflation: inflationCore, goal: goalCore, homeLoan: homeLoanCore },
   };
 });

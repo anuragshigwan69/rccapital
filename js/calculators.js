@@ -198,11 +198,12 @@
         { k: "monthlyExpense", label: "Current monthly household expenses", sMin: 5000, sMax: 500000, step: 1000, def: 50000, hint: "What your household spends in a typical month today (rent, food, bills, travel and so on)." },
         { k: "inflation", label: "Expected annual inflation", sMin: 0, sMax: 15, step: 0.5, def: 6, hint: INFLATION_HINT },
         { k: "preReturn", label: "Expected annual return before retirement", sMin: 0, sMax: 20, step: 0.5, def: 12, hint: RETURN_HINT },
-        { k: "postReturn", label: "Expected annual return during retirement", sMin: 0, sMax: 15, step: 0.5, def: 7, more: true, hint: "After retiring, most people move to safer investments, which usually earn less." },
-        { k: "lifeExpectancy", label: "Expected life expectancy", sMin: 50, sMax: 100, step: 1, def: 85, more: true, hint: "Plan for a long life: running out of money late in life is the bigger risk." },
+        { k: "postReturn", label: "Expected annual return during retirement", sMin: 0, sMax: 15, step: 0.5, def: 7, hint: "After retiring, most people move to safer investments, which usually earn less." },
+        { k: "lifeExpectancy", label: "Expected life expectancy", sMin: 50, sMax: 100, step: 1, def: 85, hint: "Plan for a long life: running out of money late in life is the bigger risk." },
         { k: "existingSavings", label: "Savings already set aside for retirement", sMin: 0, sMax: 50000000, step: 50000, def: 0, more: true, hint: "Optional. EPF, PPF, NPS or investments you have already earmarked for retirement." },
       ],
-      moreLabel: (v) => `Life expectancy ${v.lifeExpectancy} · ${pct(v.postReturn)} return after retiring · savings ${inr(v.existingSavings || 0)}`,
+      moreTitle: "Savings you already have (optional)",
+      moreLabel: (v) => (v.existingSavings > 0 ? `${inr(v.existingSavings)} included in the plan` : "Not included: add EPF, PPF, NPS or other retirement savings to see a lower monthly investment"),
       compute: (v) => C.retirement(v),
       view(o, v) {
         const corD = R(o.corpus), savD = R(o.savingsAtRetirement), shortD = R(o.shortfall), surD = R(o.surplus);
@@ -287,6 +288,12 @@
         { k: "savings", label: "Existing savings for this goal", sMin: 0, sMax: 20000000, step: 10000, def: 200000, hint: "Money already put aside for this goal. Enter 0 if none." },
         { k: "annualRate", sMin: 0, sMax: 20, step: 0.5, def: 12, hint: RETURN_HINT },
       ],
+      presets: [
+        { label: "Buying a home", icon: "home", vals: { name: "Buying a home", cost: 5000000, years: 10 } },
+        { label: "Buying a car", icon: "wallet", vals: { name: "Buying a car", cost: 1000000, years: 4 } },
+        { label: "Child's education", icon: "user", vals: { name: "Child's education", cost: 2000000, years: 15 } },
+        { label: "Travel", icon: "compass", vals: { name: "Holiday abroad", cost: 300000, years: 2 } },
+      ],
       compute: (v) => C.goal(v),
       view(o, v) {
         const nm = o.name ? esc(o.name) : "your goal";
@@ -312,41 +319,61 @@
       },
     },
 
-    /* ---------------- Home loan (kept from the first draft; uses the same EMI engine) ---------------- */
+    /* ---------------- Home loan (kept from the first draft; maths in RC.calc.homeLoan) ---------------- */
     {
-      id: "home", kind: "emi", name: "Home loan", icon: "home", title: "Home loan calculator",
+      id: "home", kind: "homeLoan", name: "Home loan", icon: "home", title: "Home loan calculator",
       desc: "Down payment, EMI and the take-home pay you may need for your home.",
       fields: [
-        { k: "price", limit: { label: "Property price", min: 100000, max: 500000000, money: true }, sMin: 1000000, sMax: 50000000, step: 100000, def: 8000000 },
-        { k: "down", limit: { label: "Down payment", min: 0, max: 90, pct: true }, sMin: 10, sMax: 80, step: 5, def: 20, hint: "Most banks lend up to 75–90% of the property value." },
-        { k: "rate", limit: L.emi.annualRate, label: "Interest rate (per year)", sMin: 6, sMax: 14, step: 0.05, def: 8.5 },
-        { k: "years", limit: { label: "Loan duration", min: 1, max: 30, integer: true, unit: "years" }, sMin: 5, sMax: 30, step: 1, def: 20 },
+        { k: "price", sMin: 1000000, sMax: 50000000, step: 100000, def: 8000000, hint: "The agreed price of the home." },
+        { k: "downPct", sMin: 0, sMax: 80, step: 5, def: 20, hint: "Most banks lend up to 75–90% of the property value, so you usually pay 10–25% yourself." },
+        { k: "annualRate", label: "Interest rate (per year)", sMin: 6, sMax: 14, step: 0.05, def: 8.5 },
+        { k: "years", sMin: 5, sMax: 30, step: 1, def: 20 },
       ],
-      validate(v, s, fieldErrs) {
-        const e = { ...fieldErrs };
-        if (!e.price && !e.down) { const loan = v.price * (1 - v.down / 100); if (loan < L.emi.principal.min) e.down = `The loan works out to ${inr(loan)}. Lower the down payment so the loan is at least ${inr(L.emi.principal.min)}.`; else if (loan > L.emi.principal.max) e.price = `The loan works out to ${inr(loan)}, above the ${inr(L.emi.principal.max)} this calculator supports.`; }
-        return e;
-      },
-      compute: (v) => C.emi({ principal: v.price * (1 - v.down / 100), annualRate: v.rate, months: v.years * 12 }),
+      compute: (v) => C.homeLoan(v),
       view(o, v) {
-        const pD = R(o.principal), iD = R(o.totalInterest), downD = R(v.price - o.principal);
+        const pD = R(o.loan), iD = R(o.totalInterest), downD = R(o.downPayment);
         const ys = o.yearly.filter((_, i) => o.yearly.length <= 12 || i % Math.ceil(o.yearly.length / 10) === 0 || i === o.yearly.length - 1);
+        const yp = C.reconcile(o.yearly.map((y) => y.principal)), yi = C.reconcile(o.yearly.map((y) => y.interest));
+        let bal = pD;
+        const rows = o.yearly.map((y, k) => { bal -= yp[k]; return [String(y.year), inr(yp[k]), inr(yi[k]), inr(yp[k] + yi[k]), inr(bal)]; });
         return {
-          big: inr(o.emi), bigLabel: `EMI on a loan of ${inr(pD)}`, words: "",
-          stats: [stat("Down payment", inr(downD)), stat("Total interest", inr(iD)), stat("Suggested take-home pay", inr(o.emi / 0.4) + "/mo"), stat("Total cost of home", inr(downD + pD + iD))],
+          big: inr(o.emi), bigLabel: `Estimated EMI on a loan of ${inr(pD)}`, words: "",
+          stats: [stat("Down payment", inr(downD)), stat("Total interest", inr(iD)), stat("Suggested take-home pay", inr(o.suggestedTakeHome) + "/mo"), stat("Total cost of home", inr(downD + pD + iD))],
           bars: { title: "Principal and interest paid each year", labels: ys.map((x) => "Yr " + x.year), series: [{ name: "Principal", values: ys.map((x) => x.principal), color: GOLD }, { name: "Interest", values: ys.map((x) => x.interest), color: ROSE }] },
           legend: [["Principal paid", GOLD], ["Interest paid", ROSE]],
           note: "Banks usually cap EMIs at 40–50% of take-home pay. Stamp duty, registration and fees are not included.",
-          summary: `<p>For a <b>${inr(v.price)}</b> home with a <b>${pct(v.down)}</b> down payment (${inr(downD)}), you would borrow <b>${inr(pD)}</b>. At <b>${pct(v.rate)}</b> over ${yrs(v.years)}, the EMI is about <b>${inr(o.emi)}</b>, and you would pay <b>${inr(iD)}</b> in interest in total.</p>
-            <p>Lenders generally like the EMI to stay within about 40% of your take-home pay, which suggests a monthly take-home of at least <b>${inr(o.emi / 0.4)}</b>.</p>`,
-          method: steps([`Loan = price × (1 − down payment %) = ${f(inr(pD))}`, `EMI uses the same formula as the EMI calculator: ${f(`P × r × (1 + r)<sup>n</sup> ÷ [(1 + r)<sup>n</sup> − 1] = ${inr(o.emi, 2)}`)}`, `Suggested take-home = EMI ÷ 40% = ${f(inr(o.emi / 0.4))}`]),
-          table: "",
-          live: `Home loan EMI ${inr(o.emi)}.`,
+          summary: `<p>For a <b>${inr(v.price)}</b> home with a <b>${pct(v.downPct)}</b> down payment (${inr(downD)}), you would borrow <b>${inr(pD)}</b>. At <b>${pct(v.annualRate)}</b> over ${yrs(v.years)}, the EMI is about <b>${inr(o.emi)}</b>, and you would pay <b>${inr(iD)}</b> in interest in total.</p>
+            <p>Lenders generally like the EMI to stay within about 40% of your take-home pay, which suggests a monthly take-home of at least <b>${inr(o.suggestedTakeHome)}</b>. The home would cost you <b>${inr(downD + pD + iD)}</b> in all: down payment, loan and interest.</p>`,
+          method: steps([
+            `Loan: ${f(`${inr(v.price)} × (1 − ${pct(v.downPct)}) = ${inr(pD)}`)}`,
+            `EMI, same formula as the EMI calculator: ${f(`P × r × (1 + r)<sup>n</sup> ÷ [(1 + r)<sup>n</sup> − 1] = ${inr(o.emi, 2)}`)} with r = ${pct(v.annualRate)} ÷ 12 and n = ${v.years * 12} months`,
+            `Suggested take-home: ${f(`EMI ÷ 40% = ${inr(o.suggestedTakeHome)}`)}`,
+            `Total cost: ${f(`${inr(downD)} + ${inr(pD)} + ${inr(iD)} = ${inr(downD + pD + iD)}`)}`,
+          ]),
+          table: details("See the yearly repayment summary", table(["Year", "Principal paid", "Interest paid", "Total paid", "Balance left"], rows, { caption: "Home loan yearly repayment summary", foot: ["Total", inr(pD), inr(iD), inr(pD + iD), inr(0)] }) + `<p class="small muted">Rows are rounded so that they add up exactly to the totals.</p>`),
+          live: `Home loan EMI ${inr(o.emi)}. Total interest ${inr(iD)}.`,
         };
       },
     },
   ];
   RC.CALCS = defs;
+
+  /* ================= verified status =================
+     RC.VERIFICATION is written by tests/run-tests.js together with the SHA-256 fingerprint of the engine
+     that passed. A calculator shows "Accuracy verified" only if the engine this page actually loaded has
+     that same fingerprint and all of that calculator's tests passed. */
+  const verification = (async () => {
+    const V = RC.VERIFICATION;
+    if (!V || !(window.crypto && crypto.subtle) || !window.TextEncoder) return null;
+    try {
+      const el = document.querySelector('script[src*="calc-engine.js"]');
+      const txt = (await (await fetch(el.src, { cache: "no-cache" })).text()).replace(/\r\n/g, "\n");
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+      const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      return hex === V.engineSha256 ? V : null;
+    } catch (e) { return null; }
+  })();
+  RC.calcVerification = verification;
 
   /* ================= widget ================= */
   const fieldLimit = (d, fd, s) => (typeof fd.limit === "function" ? fd.limit(s) : fd.limit || (fd.text ? null : L[d.kind][fd.k]));
@@ -389,19 +416,21 @@
         ${hint ? `<small class="field-hint" id="${id}-hint">${hint}</small>` : ""}<small class="field-err" id="${id}-err"></small></div>`;
     }
 
-    function show(id, focusTab) {
+    function show(id, focusTab, byUser) {
       const d = defs.find((x) => x.id === id);
       current = d;
       const s = (state[id] = state[id] || fresh(d));
       tabsEl.querySelectorAll(".calc-tab").forEach((t) => { const on = t.dataset.calc === id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focusTab) t.focus(); });
       panelEl.setAttribute("aria-labelledby", "ctab-" + id);
+      if (byUser && opts.deepLink !== false && history.replaceState) history.replaceState(null, "", "#calculators/" + id);
       const main = d.fields.filter((x) => !x.more), more = d.fields.filter((x) => x.more);
       panelEl.innerHTML = `
         <div class="calc-inputs">
           <p class="calc-step"><span>1</span>Enter your details</p>
-          <div><h3>${d.title}</h3><p class="calc-desc">${d.desc}</p></div>
+          <div><h3>${d.title}</h3><p class="calc-desc">${d.desc}</p><p class="calc-verified" data-verified hidden></p></div>
+          ${d.presets ? `<div class="calc-presets"><p class="calc-presets-label" id="${d.id}-presets">Start with an example</p><div class="calc-chips" role="group" aria-labelledby="${d.id}-presets">${d.presets.map((pr, i) => `<button type="button" class="calc-chip" data-preset="${i}" aria-pressed="${s.vals.name === pr.vals.name}"><svg class="ic" aria-hidden="true"><use href="#i-${pr.icon}"/></svg>${pr.label}</button>`).join("")}</div><small class="field-hint">Example amounts only. Change them to match your own plan.</small></div>` : ""}
           ${main.map((fd) => fieldHTML(d, fd, s)).join("")}
-          ${more.length ? `<details class="calc-more"${s.moreOpen ? " open" : ""}><summary>More assumptions <small data-more-label></small></summary><div class="calc-more-body">${more.map((fd) => fieldHTML(d, fd, s)).join("")}</div></details>` : ""}
+          ${more.length ? `<details class="calc-more"${s.moreOpen ? " open" : ""}><summary>${d.moreTitle || "More assumptions"} <small data-more-label></small></summary><div class="calc-more-body">${more.map((fd) => fieldHTML(d, fd, s)).join("")}</div></details>` : ""}
           ${(d.toggles || []).map((t) => `<fieldset class="calc-toggle"><legend>${t.label}</legend><div class="calc-seg">${t.options.map(([v, lbl]) => `<label><input type="radio" name="${d.id}-${t.k}" value="${v}" data-toggle="${t.k}"${s.opts[t.k] === v ? " checked" : ""}><span>${lbl}</span></label>`).join("")}</div></fieldset>`).join("")}
           <button type="button" class="btn btn-ghost btn-sm calc-reset" data-reset>Reset to default values</button>
         </div>
@@ -414,6 +443,14 @@
         <p class="sr-only" aria-live="polite" data-live></p>`;
       bind(d, s);
       update(d, s, true);
+      verification.then((V) => {
+        if (current !== d) return;
+        const st = V && V.calculators[d.kind], el = panelEl.querySelector("[data-verified]");
+        if (!el || !st || !st.verified || st.passed !== st.total) return;
+        const when = new Date(V.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+        el.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Accuracy verified: ${st.passed} of ${st.total} automated tests passed against independent reference calculations (${when})`;
+        el.hidden = false;
+      });
     }
 
     function bind(d, s) {
@@ -450,6 +487,11 @@
         else update(d, s);
       }));
       const more = q(".calc-more"); if (more) more.addEventListener("toggle", () => (s.moreOpen = more.open));
+      panelEl.querySelectorAll("[data-preset]").forEach((b) => b.addEventListener("click", () => {
+        const pr = d.presets[+b.dataset.preset];
+        Object.keys(pr.vals).forEach((k) => { s.vals[k] = pr.vals[k]; delete s.raw[k]; });
+        show(d.id); panelEl.querySelector(`[data-preset="${b.dataset.preset}"]`).focus();
+      }));
       q("[data-reset]").addEventListener("click", () => { state[d.id] = fresh(d); show(d.id); RC.ui.toast && RC.ui.toast("Values reset to defaults."); panelEl.querySelector("[data-reset]").focus(); });
     }
 
@@ -507,7 +549,7 @@
       if (!first) { clearTimeout(live._t); live._t = setTimeout(() => (live.textContent = r.live), 700); }
     }
 
-    tabsEl.addEventListener("click", (e) => { const b = e.target.closest("[data-calc]"); if (b) show(b.dataset.calc); });
+    tabsEl.addEventListener("click", (e) => { const b = e.target.closest("[data-calc]"); if (b) show(b.dataset.calc, false, true); });
     tabsEl.addEventListener("keydown", (e) => {
       const tabs = [...tabsEl.querySelectorAll(".calc-tab")], i = tabs.indexOf(document.activeElement);
       let n;
@@ -516,9 +558,12 @@
       else if (e.key === "Home") n = tabs[0];
       else if (e.key === "End") n = tabs[tabs.length - 1];
       if (!n) return;
-      e.preventDefault(); show(n.dataset.calc, true);
+      e.preventDefault(); show(n.dataset.calc, true, true);
     });
-    show(opts.initial || defs[0].id);
+    // Direct links: index.html#calculators/emi opens the EMI calculator (ids: sip, lumpsum, emi, retire, inflation, goal, home)
+    const fromHash = () => { const m = /^#calculators\/([a-z]+)/.exec(location.hash); return m && defs.some((x) => x.id === m[1]) ? m[1] : null; };
+    window.addEventListener("hashchange", () => { const id = fromHash(); if (id) { show(id); panelEl.closest("section")?.scrollIntoView({ behavior: "smooth" }); } });
+    show(fromHash() || opts.initial || defs[0].id);
     RC.showCalc = show;
   };
 })();
