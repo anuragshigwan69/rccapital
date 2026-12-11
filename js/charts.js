@@ -58,7 +58,7 @@
       }
       const step = Math.ceil(n / Math.max(2, Math.floor(W / 70)));
       if (!o.hideX) o.labels.forEach((l, i) => {
-        if ((i % step && i !== n - 1) || (i !== n - 1 && i % step === 0 && n - 1 - i < step / 2 && i !== 0)) return;
+        if ((i % step && i !== n - 1) || (i !== n - 1 && i % step === 0 && n - 1 - i <= step / 2 && i !== 0)) return;
         const t = el("text", { x: x(i), y: H - 8, "text-anchor": i === 0 && !pad.l ? "start" : i === n - 1 ? "end" : "middle", "font-size": 11, fill: o.dark ? "rgba(255,255,255,.55)" : "#8a7a7e" }, svg);
         t.textContent = l;
       });

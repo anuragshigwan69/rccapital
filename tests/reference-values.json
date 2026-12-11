@@ -1,0 +1,673 @@
+{
+  "generatedBy": "tests/reference_calcs.py (Python Decimal, 50 digits)",
+  "cases": {
+    "sip": [
+      {
+        "name": "Spec default, start of month",
+        "input": {
+          "monthly": 5000,
+          "annualRate": 12,
+          "years": 10,
+          "timing": "begin"
+        },
+        "expected": {
+          "maturity": 1161695.3817597008,
+          "invested": 600000.0,
+          "gains": 561695.3817597008
+        }
+      },
+      {
+        "name": "Spec default, end of month",
+        "input": {
+          "monthly": 5000,
+          "annualRate": 12,
+          "years": 10,
+          "timing": "end"
+        },
+        "expected": {
+          "maturity": 1150193.4472868326,
+          "invested": 600000.0,
+          "gains": 550193.4472868325
+        }
+      },
+      {
+        "name": "Zero return",
+        "input": {
+          "monthly": 5000,
+          "annualRate": 0,
+          "years": 10,
+          "timing": "begin"
+        },
+        "expected": {
+          "maturity": 600000.0,
+          "invested": 600000.0,
+          "gains": 0.0
+        }
+      },
+      {
+        "name": "Minimum values",
+        "input": {
+          "monthly": 500,
+          "annualRate": 0,
+          "years": 1,
+          "timing": "end"
+        },
+        "expected": {
+          "maturity": 6000.0,
+          "invested": 6000.0,
+          "gains": 0.0
+        }
+      },
+      {
+        "name": "Maximum values",
+        "input": {
+          "monthly": 1000000,
+          "annualRate": 30,
+          "years": 40,
+          "timing": "begin"
+        },
+        "expected": {
+          "maturity": 5757529238506.469,
+          "invested": 480000000.0,
+          "gains": 5757049238506.469
+        }
+      },
+      {
+        "name": "Fractional return",
+        "input": {
+          "monthly": 2500,
+          "annualRate": 7.25,
+          "years": 13,
+          "timing": "begin"
+        },
+        "expected": {
+          "maturity": 649051.7888596705,
+          "invested": 390000.0,
+          "gains": 259051.78885967052
+        }
+      },
+      {
+        "name": "Odd amount, fractional return, end of month",
+        "input": {
+          "monthly": 123457,
+          "annualRate": 11.11,
+          "years": 7,
+          "timing": "end"
+        },
+        "expected": {
+          "maturity": 15584079.655885518,
+          "invested": 10370388.0,
+          "gains": 5213691.655885518
+        }
+      },
+      {
+        "name": "Long period",
+        "input": {
+          "monthly": 10000,
+          "annualRate": 8.5,
+          "years": 35,
+          "timing": "begin"
+        },
+        "expected": {
+          "maturity": 26139515.178294864,
+          "invested": 4200000.0,
+          "gains": 21939515.178294864
+        }
+      }
+    ],
+    "lumpsum": [
+      {
+        "name": "Typical",
+        "input": {
+          "amount": 100000,
+          "annualRate": 12,
+          "years": 10
+        },
+        "expected": {
+          "finalValue": 310584.8208344209,
+          "gains": 210584.8208344209
+        }
+      },
+      {
+        "name": "Zero return",
+        "input": {
+          "amount": 250000,
+          "annualRate": 0,
+          "years": 15
+        },
+        "expected": {
+          "finalValue": 250000.0,
+          "gains": 0.0
+        }
+      },
+      {
+        "name": "Minimum values",
+        "input": {
+          "amount": 500,
+          "annualRate": 0,
+          "years": 1
+        },
+        "expected": {
+          "finalValue": 500.0,
+          "gains": 0.0
+        }
+      },
+      {
+        "name": "Maximum values (large amount)",
+        "input": {
+          "amount": 1000000000,
+          "annualRate": 30,
+          "years": 40
+        },
+        "expected": {
+          "finalValue": 36118864808453.15,
+          "gains": 36117864808453.15
+        }
+      },
+      {
+        "name": "Fractional return",
+        "input": {
+          "amount": 250000,
+          "annualRate": 7.35,
+          "years": 15
+        },
+        "expected": {
+          "finalValue": 724387.15425877,
+          "gains": 474387.15425877005
+        }
+      },
+      {
+        "name": "Tiny return",
+        "input": {
+          "amount": 100000,
+          "annualRate": 0.01,
+          "years": 1
+        },
+        "expected": {
+          "finalValue": 100010.0,
+          "gains": 10.0
+        }
+      }
+    ],
+    "emi": [
+      {
+        "name": "Spec default: ₹10 lakh, 10%, 5 years",
+        "input": {
+          "principal": 1000000,
+          "annualRate": 10,
+          "months": 60
+        },
+        "expected": {
+          "emi": 21247.044711268274,
+          "totalInterest": 274822.68267609645,
+          "totalPayment": 1274822.6826760964,
+          "residual": -4.886e-42
+        }
+      },
+      {
+        "name": "Zero interest",
+        "input": {
+          "principal": 1000000,
+          "annualRate": 0,
+          "months": 60
+        },
+        "expected": {
+          "emi": 16666.666666666668,
+          "totalInterest": 0.0,
+          "totalPayment": 1000000.0,
+          "residual": -1.79e-43
+        }
+      },
+      {
+        "name": "Minimum values",
+        "input": {
+          "principal": 10000,
+          "annualRate": 0,
+          "months": 1
+        },
+        "expected": {
+          "emi": 10000.0,
+          "totalInterest": 0.0,
+          "totalPayment": 10000.0,
+          "residual": 0.0
+        }
+      },
+      {
+        "name": "One month at interest",
+        "input": {
+          "principal": 10000,
+          "annualRate": 12,
+          "months": 1
+        },
+        "expected": {
+          "emi": 10100.0,
+          "totalInterest": 100.0,
+          "totalPayment": 10100.0,
+          "residual": 0.0
+        }
+      },
+      {
+        "name": "Maximum values",
+        "input": {
+          "principal": 500000000,
+          "annualRate": 40,
+          "months": 360
+        },
+        "expected": {
+          "emi": 16666791.202380212,
+          "totalInterest": 5500044832.856876,
+          "totalPayment": 6000044832.856876,
+          "residual": 1.0762969e-35
+        }
+      },
+      {
+        "name": "Home loan, fractional rate",
+        "input": {
+          "principal": 2500000,
+          "annualRate": 8.65,
+          "months": 240
+        },
+        "expected": {
+          "emi": 21933.506670422994,
+          "totalInterest": 2764041.600901519,
+          "totalPayment": 5264041.600901519,
+          "residual": -1.5259e-41
+        }
+      },
+      {
+        "name": "Odd number of months",
+        "input": {
+          "principal": 500000,
+          "annualRate": 10.5,
+          "months": 37
+        },
+        "expected": {
+          "emi": 15877.366727609156,
+          "totalInterest": 87462.56892153878,
+          "totalPayment": 587462.5689215388,
+          "residual": -3.1e-44
+        }
+      },
+      {
+        "name": "Low rate, long tenure",
+        "input": {
+          "principal": 10000,
+          "annualRate": 0.5,
+          "months": 360
+        },
+        "expected": {
+          "emi": 29.91895072340381,
+          "totalInterest": 770.8222604253723,
+          "totalPayment": 10770.822260425371,
+          "residual": 8.47021e-43
+        }
+      }
+    ],
+    "retirement": [
+      {
+        "name": "Typical",
+        "input": {
+          "currentAge": 30,
+          "retireAge": 60,
+          "lifeExpectancy": 85,
+          "monthlyExpense": 50000,
+          "inflation": 6,
+          "preReturn": 12,
+          "postReturn": 7,
+          "existingSavings": 0
+        },
+        "expected": {
+          "monthlyAtRetirement": 287174.5586456625,
+          "annualAtRetirement": 3446094.70374795,
+          "corpus": 72926275.26075542,
+          "savingsAtRetirement": 0.0,
+          "shortfall": 72926275.26075542,
+          "surplus": 0.0,
+          "monthlyInvestment": 20659.506131825543
+        }
+      },
+      {
+        "name": "With existing savings, fractional rates",
+        "input": {
+          "currentAge": 25,
+          "retireAge": 60,
+          "lifeExpectancy": 90,
+          "monthlyExpense": 30000,
+          "inflation": 5.5,
+          "preReturn": 11,
+          "postReturn": 7.5,
+          "existingSavings": 500000
+        },
+        "expected": {
+          "monthlyAtRetirement": 195414.75023474486,
+          "annualAtRetirement": 2344977.0028169383,
+          "corpus": 50829724.19420097,
+          "savingsAtRetirement": 23088025.021605406,
+          "shortfall": 27741699.172595564,
+          "surplus": 0.0,
+          "monthlyInvestment": 5577.933652551877
+        }
+      },
+      {
+        "name": "Zero returns and zero inflation",
+        "input": {
+          "currentAge": 40,
+          "retireAge": 55,
+          "lifeExpectancy": 80,
+          "monthlyExpense": 20000,
+          "inflation": 0,
+          "preReturn": 0,
+          "postReturn": 0,
+          "existingSavings": 0
+        },
+        "expected": {
+          "monthlyAtRetirement": 20000.0,
+          "annualAtRetirement": 240000.0,
+          "corpus": 6000000.0,
+          "savingsAtRetirement": 0.0,
+          "shortfall": 6000000.0,
+          "surplus": 0.0,
+          "monthlyInvestment": 33333.333333333336
+        }
+      },
+      {
+        "name": "Zero inflation, positive return",
+        "input": {
+          "currentAge": 30,
+          "retireAge": 60,
+          "lifeExpectancy": 85,
+          "monthlyExpense": 50000,
+          "inflation": 0,
+          "preReturn": 10,
+          "postReturn": 6,
+          "existingSavings": 0
+        },
+        "expected": {
+          "monthlyAtRetirement": 50000.0,
+          "annualAtRetirement": 600000.0,
+          "corpus": 7799144.916361043,
+          "savingsAtRetirement": 0.0,
+          "shortfall": 7799144.916361043,
+          "surplus": 0.0,
+          "monthlyInvestment": 3421.690108761962
+        }
+      },
+      {
+        "name": "Return during retirement below inflation",
+        "input": {
+          "currentAge": 35,
+          "retireAge": 60,
+          "lifeExpectancy": 85,
+          "monthlyExpense": 40000,
+          "inflation": 7,
+          "preReturn": 10,
+          "postReturn": 4,
+          "existingSavings": 100000
+        },
+        "expected": {
+          "monthlyAtRetirement": 217097.3056049156,
+          "annualAtRetirement": 2605167.667258987,
+          "corpus": 90989514.80643187,
+          "savingsAtRetirement": 1205694.5023501173,
+          "shortfall": 89783820.30408175,
+          "surplus": 0.0,
+          "monthlyInvestment": 67108.50440680113
+        }
+      },
+      {
+        "name": "Savings already enough (surplus)",
+        "input": {
+          "currentAge": 50,
+          "retireAge": 58,
+          "lifeExpectancy": 80,
+          "monthlyExpense": 10000,
+          "inflation": 4,
+          "preReturn": 10,
+          "postReturn": 6,
+          "existingSavings": 50000000
+        },
+        "expected": {
+          "monthlyAtRetirement": 13685.690504052736,
+          "annualAtRetirement": 164228.28604863284,
+          "corpus": 2855362.7387024043,
+          "savingsAtRetirement": 110908781.55189788,
+          "shortfall": 0.0,
+          "surplus": 108053418.81319548,
+          "monthlyInvestment": 0.0
+        }
+      },
+      {
+        "name": "Minimum gap: one year to retire, one year retired",
+        "input": {
+          "currentAge": 59,
+          "retireAge": 60,
+          "lifeExpectancy": 61,
+          "monthlyExpense": 1000,
+          "inflation": 6,
+          "preReturn": 12,
+          "postReturn": 7,
+          "existingSavings": 0
+        },
+        "expected": {
+          "monthlyAtRetirement": 1060.0,
+          "annualAtRetirement": 12720.0,
+          "corpus": 12322.008874852121,
+          "savingsAtRetirement": 0.0,
+          "shortfall": 12322.008874852121,
+          "surplus": 0.0,
+          "monthlyInvestment": 961.9559147186791
+        }
+      },
+      {
+        "name": "Maximum span",
+        "input": {
+          "currentAge": 18,
+          "retireAge": 80,
+          "lifeExpectancy": 100,
+          "monthlyExpense": 1000000,
+          "inflation": 15,
+          "preReturn": 20,
+          "postReturn": 15,
+          "existingSavings": 0
+        },
+        "expected": {
+          "monthlyAtRetirement": 5797838341.131941,
+          "annualAtRetirement": 69574060093.5833,
+          "corpus": 1192408801855.211,
+          "savingsAtRetirement": 0.0,
+          "shortfall": 1192408801855.211,
+          "surplus": 0.0,
+          "monthlyInvestment": 89172.37972283343
+        }
+      }
+    ],
+    "inflation": [
+      {
+        "name": "Spec example: ₹1,00,000 at 6% for 10 years",
+        "input": {
+          "amount": 100000,
+          "rate": 6,
+          "years": 10
+        },
+        "expected": {
+          "futureCost": 179084.76965428537,
+          "extraCost": 79084.76965428537,
+          "purchasingPower": 55839.47769151182
+        }
+      },
+      {
+        "name": "Zero inflation",
+        "input": {
+          "amount": 100000,
+          "rate": 0,
+          "years": 10
+        },
+        "expected": {
+          "futureCost": 100000.0,
+          "extraCost": 0.0,
+          "purchasingPower": 100000.0
+        }
+      },
+      {
+        "name": "Minimum values",
+        "input": {
+          "amount": 1,
+          "rate": 0,
+          "years": 1
+        },
+        "expected": {
+          "futureCost": 1.0,
+          "extraCost": 0.0,
+          "purchasingPower": 1.0
+        }
+      },
+      {
+        "name": "Maximum values",
+        "input": {
+          "amount": 1000000000,
+          "rate": 20,
+          "years": 50
+        },
+        "expected": {
+          "futureCost": 9100438150002.15,
+          "extraCost": 9099438150002.15,
+          "purchasingPower": 109884.81911717226
+        }
+      },
+      {
+        "name": "Fractional rate",
+        "input": {
+          "amount": 75000,
+          "rate": 4.75,
+          "years": 7
+        },
+        "expected": {
+          "futureCost": 103786.1698313131,
+          "extraCost": 28786.169831313106,
+          "purchasingPower": 54197.97270814105
+        }
+      }
+    ],
+    "goal": [
+      {
+        "name": "Typical: house down payment",
+        "input": {
+          "cost": 2000000,
+          "years": 10,
+          "inflation": 6,
+          "savings": 200000,
+          "annualRate": 12
+        },
+        "expected": {
+          "futureCost": 3581695.3930857074,
+          "savingsFV": 660077.378914733,
+          "remaining": 2921618.014170974,
+          "surplus": 0.0,
+          "monthlySIP": 12574.802568920417
+        }
+      },
+      {
+        "name": "Savings exceed goal (surplus)",
+        "input": {
+          "cost": 500000,
+          "years": 5,
+          "inflation": 6,
+          "savings": 1000000,
+          "annualRate": 10
+        },
+        "expected": {
+          "futureCost": 669112.7888,
+          "savingsFV": 1645308.9347785884,
+          "remaining": 0.0,
+          "surplus": 976196.1459785884,
+          "monthlySIP": 0.0
+        }
+      },
+      {
+        "name": "Zero return and zero inflation",
+        "input": {
+          "cost": 100000,
+          "years": 5,
+          "inflation": 0,
+          "savings": 0,
+          "annualRate": 0
+        },
+        "expected": {
+          "futureCost": 100000.0,
+          "savingsFV": 0.0,
+          "remaining": 100000.0,
+          "surplus": 0.0,
+          "monthlySIP": 1666.6666666666667
+        }
+      },
+      {
+        "name": "Zero return, some savings",
+        "input": {
+          "cost": 300000,
+          "years": 3,
+          "inflation": 5,
+          "savings": 50000,
+          "annualRate": 0
+        },
+        "expected": {
+          "futureCost": 347287.5,
+          "savingsFV": 50000.0,
+          "remaining": 297287.5,
+          "surplus": 0.0,
+          "monthlySIP": 8257.986111111111
+        }
+      },
+      {
+        "name": "Fractional rates",
+        "input": {
+          "cost": 1500000,
+          "years": 8,
+          "inflation": 6.5,
+          "savings": 100000,
+          "annualRate": 11.25
+        },
+        "expected": {
+          "futureCost": 2482493.506935608,
+          "savingsFV": 244931.264754693,
+          "remaining": 2237562.242180915,
+          "surplus": 0.0,
+          "monthlySIP": 14339.426266690754
+        }
+      },
+      {
+        "name": "Maximum values",
+        "input": {
+          "cost": 1000000000,
+          "years": 40,
+          "inflation": 15,
+          "savings": 0,
+          "annualRate": 20
+        },
+        "expected": {
+          "futureCost": 267863546234.70334,
+          "savingsFV": 0.0,
+          "remaining": 267863546234.70334,
+          "surplus": 0.0,
+          "monthlySIP": 1574051.0209756538
+        }
+      },
+      {
+        "name": "Minimum values",
+        "input": {
+          "cost": 1000,
+          "years": 1,
+          "inflation": 0,
+          "savings": 0,
+          "annualRate": 0
+        },
+        "expected": {
+          "futureCost": 1000.0,
+          "savingsFV": 0.0,
+          "remaining": 1000.0,
+          "surplus": 0.0,
+          "monthlySIP": 83.33333333333333
+        }
+      }
+    ]
+  }
+}
