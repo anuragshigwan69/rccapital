@@ -6,9 +6,7 @@
 
   /* ---------- hero ---------- */
   function hero() {
-    RC.guilloche($("#heroGuilloche"), { draw: true });
-    RC.guilloche($("#coinRings"), { size: 400, bands: [{ R: 186, A: 8, k: 48, n: 3, w: 0.6 }, { R: 166, A: 6, k: 60, n: 2, w: 0.5 }] });
-    const ring = $("#coinRings"); if (ring) ring.querySelectorAll("path").forEach((p) => (p.style.opacity = 0.55));
+    RC.sunburst($("#coinRings"), { inner: 108 });
     const amt = $("#hwAmt"), yrs = $("#hwYrs");
     const upd = () => {
       RC.ui.rangeFill(amt); RC.ui.rangeFill(yrs);
@@ -182,7 +180,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     hero(); services(); store(); mock(); plans(); testimonials(); blogs(); faq(); booking();
     RC.mountCalculators($("#calcTabs"), $("#calcPanel"));
-    RC.guilloche($("#aboutGuilloche"), { bands: [{ R: 470, A: 20, k: 30, n: 5, w: 0.6 }, { R: 380, A: 26, k: 22, n: 4, w: 0.6 }, { R: 300, A: 14, k: 40, n: 3, w: 0.5 }] });
+    RC.sunburst($("#aboutGuilloche"), { inner: 112, tone: "light" });
     if (location.hash.startsWith("#calculators")) setTimeout(() => $("#calculators").scrollIntoView(), 100);
   });
 })();

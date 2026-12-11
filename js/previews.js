@@ -1,7 +1,7 @@
 /* Product dashboard previews — small, crisp SVG screens drawn in brand colours (no stock images needed) */
 (function () {
   const M = "#7b1a2c", G = "#c8a04b", GL = "#ebcb7e", S = "#f2eee9", L = "#e3dad2", T = "#26171b", MU = "#a8999c", OK = "#2f7d5b";
-  const txt = (x, y, s, size = 9, fill = T, w = 600, anchor = "start") => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${anchor}" font-family="Albert Sans, sans-serif">${s}</text>`;
+  const txt = (x, y, s, size = 9, fill = T, w = 600, anchor = "start") => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${w}" fill="${fill}" text-anchor="${anchor}" font-family="Manrope, sans-serif">${s}</text>`;
   const bar = (x, y, w, h, fill, r = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
   const kpi = (x, label, val, accent) => bar(x, 34, 92, 40, S, 6) + txt(x + 8, 49, label, 7, MU, 500) + txt(x + 8, 65, val, 11, accent || T, 700);
   function curve(pts) { return pts.map((p, i) => (i ? "L" : "M") + p[0] + "," + p[1]).join(""); }

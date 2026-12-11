@@ -154,7 +154,7 @@
         off += frac * C;
       });
       if (o.center) {
-        const t1 = el("text", { x: S / 2, y: S / 2 + 2, "text-anchor": "middle", "font-size": S * 0.11, "font-weight": 700, fill: o.dark ? "#fff" : "#26171b", "font-family": "Albert Sans, sans-serif" }, svg); t1.textContent = o.center.value;
+        const t1 = el("text", { x: S / 2, y: S / 2 + 2, "text-anchor": "middle", "font-size": S * 0.11, "font-weight": 700, fill: o.dark ? "#fff" : "#26171b", "font-family": "Manrope, sans-serif" }, svg); t1.textContent = o.center.value;
         const t2 = el("text", { x: S / 2, y: S / 2 + S * 0.1, "text-anchor": "middle", "font-size": S * 0.06, fill: o.dark ? "rgba(255,255,255,.6)" : "#76666a" }, svg); t2.textContent = o.center.label;
       }
     };

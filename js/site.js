@@ -3,6 +3,57 @@
   const C = RC.CONFIG;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- sun emblem behind the coin logo ----------
+     Symmetrical rays, fine concentric rings and a soft glow, drawn in the brand golds (or maroon on light
+     backgrounds). Motion is a one-time sunrise, then a slow breathing glow and ray shimmer: no spinning.
+     opts.inner: radius (of 200) where the logo ends, so rays start just outside it. */
+  let sunId = 0;
+  RC.sunburst = function (svg, opts = {}) {
+    if (!svg) return;
+    const id = "sun" + ++sunId, c = 200, inner = opts.inner || 140, light = opts.tone === "light";
+    const ray = light ? "#9a7428" : "#ebcb7e", ring = light ? "#7b1a2c" : "#ebcb7e", glow = light ? "#c8a04b" : "#ebcb7e";
+    const pt = (r, deg) => { const t = ((deg - 90) * Math.PI) / 180; return (c + r * Math.cos(t)).toFixed(2) + "," + (c + r * Math.sin(t)).toFixed(2); };
+    const outer = 198, span = outer - inner;
+    let long = "", short = "", beams = "";
+    for (let i = 0; i < 36; i++) {
+      const a = i * 10;
+      long += `<line x1="${pt(inner + 7, a).split(",")[0]}" y1="${pt(inner + 7, a).split(",")[1]}" x2="${pt(outer - 2, a).split(",")[0]}" y2="${pt(outer - 2, a).split(",")[1]}"/>`;
+      const b = a + 5;
+      short += `<line x1="${pt(inner + 9, b).split(",")[0]}" y1="${pt(inner + 9, b).split(",")[1]}" x2="${pt(inner + span * 0.62, b).split(",")[0]}" y2="${pt(inner + span * 0.62, b).split(",")[1]}"/>`;
+    }
+    for (let i = 0; i < 12; i++) {
+      const a = i * 30, w = 2.2;
+      beams += `<polygon points="${pt(inner + 4, a - w)} ${pt(outer, a)} ${pt(inner + 4, a + w)}"/>`;
+    }
+    svg.setAttribute("viewBox", "0 0 400 400");
+    svg.classList.add("sunburst");
+    svg.innerHTML = `
+      <defs>
+        <radialGradient id="${id}-glow" cx="200" cy="200" r="200" gradientUnits="userSpaceOnUse">
+          <stop offset="${(inner / 200) * 0.8}" stop-color="${glow}" stop-opacity="${light ? 0.26 : 0.42}"/>
+          <stop offset="${inner / 200 + 0.08}" stop-color="${glow}" stop-opacity="${light ? 0.12 : 0.2}"/>
+          <stop offset="1" stop-color="${glow}" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="${id}-ray" cx="200" cy="200" r="200" gradientUnits="userSpaceOnUse">
+          <stop offset="${inner / 200}" stop-color="${ray}" stop-opacity="${light ? 0.85 : 1}"/>
+          <stop offset="0.86" stop-color="${ray}" stop-opacity="0.35"/>
+          <stop offset="1" stop-color="${ray}" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g class="sun-rise">
+        <circle class="sun-glow" cx="200" cy="200" r="200" fill="url(#${id}-glow)"/>
+        <g class="sun-beams" fill="url(#${id}-ray)" opacity="${light ? 0.32 : 0.42}">${beams}</g>
+        <g class="sun-rays sun-rays-a" stroke="url(#${id}-ray)" stroke-width="1.35" stroke-linecap="round">${long}</g>
+        <g class="sun-rays sun-rays-b" stroke="url(#${id}-ray)" stroke-width="0.85" stroke-linecap="round">${short}</g>
+        <g fill="none" stroke="${ring}">
+          <circle cx="200" cy="200" r="${inner + 3}" stroke-width="1" opacity="${light ? 0.35 : 0.5}"/>
+          <circle cx="200" cy="200" r="${inner - 3}" stroke-width="0.5" opacity="${light ? 0.2 : 0.3}"/>
+          <circle cx="200" cy="200" r="${inner + span * 0.72}" stroke-width="0.6" stroke-dasharray="0.6 4.4" stroke-linecap="round" opacity="${light ? 0.45 : 0.55}"/>
+          <circle cx="200" cy="200" r="${outer}" stroke-width="0.5" opacity="${light ? 0.14 : 0.18}"/>
+        </g>
+      </g>`;
+  };
+
   /* ---------- guilloché engraving generator ---------- */
   // bands of rose curves r(θ) = R + A·sin(kθ + φ), several phase-shifted copies woven together
   RC.guilloche = function (svg, opts = {}) {
@@ -50,7 +101,7 @@
       const set = (open) => { tog.setAttribute("aria-expanded", open); nav.classList.toggle("open", open); document.body.style.overflow = open ? "hidden" : ""; tog.setAttribute("aria-label", open ? "Close menu" : "Open menu"); };
       tog.addEventListener("click", () => set(tog.getAttribute("aria-expanded") !== "true"));
       nav.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
-      window.addEventListener("resize", () => { if (window.innerWidth > 1080) set(false); });
+      window.addEventListener("resize", () => { if (window.innerWidth > 1180) set(false); });
     }
     // logged-in customers see their dashboard link
     const u = RC.db.currentUser();
